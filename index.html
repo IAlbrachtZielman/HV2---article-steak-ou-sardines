@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Le Figaro - Leesoefening</title>
+<style>
+  :root {
+    --figaro-blue: #163d72;
+    --figaro-red: #a31f22;
+    --figaro-black: #111111;
+    --paper: #f7f3eb;
+    --paper-2: #fffdf8;
+    --line: #d8d0c3;
+    --soft: #6a6a6a;
+    --correct: #dff3e3;
+    --wrong: #fde2e2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #e8e2d8; color: var(--figaro-black); line-height: 1.65; }
+  .page { max-width: 1040px; margin: 22px auto; background: var(--paper); border: 1px solid #d5cdbc; box-shadow: 0 10px 34px rgba(0,0,0,0.08); overflow: hidden; }
+  .inner { padding: 22px 26px 34px; }
+  .masthead { text-align: center; padding-top: 6px; }
+  .masthead img { width: min(92%, 760px); height: auto; display: block; margin: 0 auto 10px; }
+  .topline,.subline { height: 1px; background: #1d1d1d; }
+  .subline { margin-top: 14px; opacity: 0.25; }
+  .article-kicker { margin-top: 12px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem; color: var(--soft); }
+  h1 { margin: 10px 0 12px; font-size: clamp(2.1rem, 4vw, 3.35rem); line-height: 1.03; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 700; }
+  .standfirst { max-width: 780px; margin: 0 auto 14px; font-size: 1.05rem; color: #333; }
+  .byline { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.14em; color: #5b5b5b; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+  .article-grid { display: grid; grid-template-columns: 1.25fr 0.82fr; gap: 24px; align-items: start; margin-top: 22px; }
+  .lead { font-size: 2rem; line-height: 1.1; font-weight: 700; margin: 0 0 16px; }
+  .body-text { font-size: 1.34rem; color: #242424; column-count: 2; column-gap: 24px; column-rule: 1px solid #e6dfd2; }
+  .body-text p { margin: 0 0 14px; break-inside: avoid; }
+  .dropcap:first-letter { float: left; font-size: 4.3rem; line-height: 0.86; padding-right: 8px; padding-top: 4px; font-weight: 700; color: var(--figaro-black); }
+  .article-image { margin: 0; padding-left: 16px; border-left: 1px solid var(--line); }
+  .article-image img { width: 100%; display: block; border: 1px solid #cec6b7; background: white; }
+  .caption { font-size: 0.8rem; color: #666; margin-top: 8px; font-style: italic; }
+  .article-footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.79rem; text-transform: uppercase; letter-spacing: 0.15em; color: #595959; }
+  .questions-wrap { margin-top: 30px; background: var(--paper-2); border: 1px solid #ddd4c5; border-radius: 10px; padding: 22px; }
+  .questions-wrap h2 { margin: 0 0 6px; font-size: 1.75rem; }
+  .questions-wrap p.intro { margin: 0 0 18px; color: #575757; }
+  .question { padding: 18px 0; border-top: 1px solid #ece5da; }
+  .question:first-of-type { border-top: none; padding-top: 0; }
+  .question-title { margin: 0 0 12px; font-size: 1.08rem; font-weight: 700; }
+  .options { display: grid; gap: 10px; }
+  .option { display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid #ddd5c9; border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: 0.15s ease; }
+  .option:hover { border-color: #bcae95; transform: translateY(-1px); }
+  .option input { margin-top: 4px; flex: 0 0 auto; }
+  .option.correct { background: var(--correct); border-color: #8cc79b; }
+  .option.wrong { background: var(--wrong); border-color: #e0a0a0; }
+  textarea { width: 100%; min-height: 120px; border-radius: 10px; padding: 12px; border: 1px solid #ccc4b5; font: inherit; background: #fff; resize: vertical; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  button { appearance: none; border: none; border-radius: 999px; padding: 13px 22px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.15s ease; }
+  .primary { background: var(--figaro-blue); color: white; }
+  .secondary { background: #ebe5da; color: #222; }
+  button:hover { transform: translateY(-1px); }
+  .scorebox { margin-top: 20px; padding: 15px 18px; border-radius: 10px; background: #f2eee7; border: 1px solid #ded6c7; font-size: 1.02rem; font-weight: 700; }
+  .feedback { margin-top: 10px; font-size: 0.95rem; font-weight: 700; }
+  .feedback.ok { color: #1f6b36; }
+  .feedback.no { color: #a13535; }
+  @media (max-width: 860px) { .article-grid { grid-template-columns: 1fr; gap: 18px; } .article-image { padding-left: 0; border-left: none; } .body-text { column-count: 1; font-size: 1.2rem; } }
+  @media (max-width: 640px) { .inner { padding: 16px 14px 28px; } .lead { font-size: 1.5rem; } .standfirst { font-size: 0.98rem; } h1 { font-size: 2rem; } .questions-wrap { padding: 16px; } }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="inner">
+      <header class="masthead">
+        <img src="figaro-logo.png" alt="Le Figaro" />
+        <div class="topline"></div>
+        <div class="article-kicker">Santé · Nutrition</div>
+        <h1>Remplace le steak par des sardines</h1>
+        <p class="standfirst">Une courte lecture sur la santé, l’alimentation et le choix entre viande rouge et petits poissons gras.</p>
+        <div class="byline">
+          <span>Original par Elisa Doré</span>
+          <span>Article 11/04/2024</span>
+        </div>
+        <div class="subline"></div>
+      </header>
+
+      <section class="article-grid">
+        <div>
+          <p class="lead">Des chercheurs ont étudié que (dat) manger moins de viande rouge et plus de petits poissons gras (vet) peut être bon pour le cœur (hart). C’est important pour savoir (weten) quoi manger.</p>
+          <div class="body-text">
+            <p class="dropcap">Manger trop (te veel) de viande rouge n’est pas bon pour la santé. Cela peut causer (veroorzaken) des problèmes comme le cancer ou le diabète.</p>
+            <p>Pour rester en bonne santé, il est mieux (beter) de ne pas manger plus de 500 grammes de viande rouge par semaine.</p>
+            <p>Il vaut (het is) mieux choisir des aliments plus sains (gezonder). Par exemple, les petits poissons gras comme le hareng, les sardines ou le maquereau sont bons pour le cœur. Ils sont aussi faciles à trouver dans les océans. (...)</p>
+          </div>
+        </div>
+        <figure class="article-image">
+          <img src="sardines.png" alt="Illustratie van sardines" loading="lazy" />
+          <figcaption class="caption">Illustratie bij het artikel.</figcaption>
+        </figure>
+      </section>
+
+      <div class="article-footer">
+        <span>Original par Elisa Doré</span>
+        <span>Article 11/04/2024</span>
+      </div>
+
+      <section class="questions-wrap">
+        <h2>Les questions</h2>
+        <p class="intro">Beantwoord vraag 1 t/m 6 en klik daarna op <strong>Nakijken</strong>. Vraag 7 is een open vraag en telt niet mee in de score.</p>
+
+        <div class="question" data-answer="A">
+          <p class="question-title">1. Wat voor soort tekst is dit?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q1" value="A"> <span>A. Krantenartikel</span></label>
+            <label class="option"><input type="radio" name="q1" value="B"> <span>B. Website</span></label>
+            <label class="option"><input type="radio" name="q1" value="C"> <span>C. Blog</span></label>
+          </div>
+          <div class="feedback" id="fb1"></div>
+        </div>
+
+        <div class="question" data-answer="B">
+          <p class="question-title">2. Lees de titel en bekijk de plaatjes. Wat is het onderwerp van deze tekst denk je?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q2" value="A"> <span>A. Waarom vlees duurder wordt in supermarkten</span></label>
+            <label class="option"><input type="radio" name="q2" value="B"> <span>B. Het eten van vis in plaats van vlees</span></label>
+            <label class="option"><input type="radio" name="q2" value="C"> <span>C. Hoe je zelf sardines kunt vangen op zee</span></label>
+          </div>
+          <div class="feedback" id="fb2"></div>
+        </div>
+
+        <div class="question" data-answer="B">
+          <p class="question-title">3. Lees de inleiding. Wat hebben onderzoekers onlangs ontdekt?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="A"> <span>A. Dat het beter voor je hart is om geen rood vlees meer te eten</span></label>
+            <label class="option"><input type="radio" name="q3" value="B"> <span>B. Dat het beter voor je hart is om rood vlees te vervangen door vis in gerechten</span></label>
+            <label class="option"><input type="radio" name="q3" value="C"> <span>C. Dat het beter voor je hart is om helemaal geen rood vlees en vis meer te eten</span></label>
+          </div>
+          <div class="feedback" id="fb3"></div>
+        </div>
+
+        <div class="question" data-answer="C">
+          <p class="question-title">4. Lees de tekst. Waarom is het eten van te veel rood vlees ongezond?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q4" value="A"> <span>A. Omdat rood vlees moeilijk te vinden is in winkels</span></label>
+            <label class="option"><input type="radio" name="q4" value="B"> <span>B. Omdat je er sneller moe van wordt tijdens het sporten</span></label>
+            <label class="option"><input type="radio" name="q4" value="C"> <span>C. Omdat het gezondheidsproblemen kan veroorzaken, zoals kanker of diabetes</span></label>
+          </div>
+          <div class="feedback" id="fb4"></div>
+        </div>
+
+        <div class="question" data-answer="A">
+          <p class="question-title">5. Welke 3 soorten vis worden er in de tekst genoemd?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q5" value="A"> <span>A. Le hareng = haring / les sardines = sardientjes / le maquereau = makreel</span></label>
+            <label class="option"><input type="radio" name="q5" value="B"> <span>B. Le saumon = zalm / les sardines = sardientjes / le thon = tonijn</span></label>
+            <label class="option"><input type="radio" name="q5" value="C"> <span>C. Le hareng = haring / la truite = forel / le maquereau = makreel</span></label>
+          </div>
+          <div class="feedback" id="fb5"></div>
+        </div>
+
+        <div class="question" data-answer="A">
+          <p class="question-title">6. Welke 2 voordelen heeft het eten van vis?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6" value="A"> <span>A. Het is gezonder voor je lichaam, en ze zijn gemakkelijk te vissen in de oceaan</span></label>
+            <label class="option"><input type="radio" name="q6" value="B"> <span>B. Het is gezonder voor je lichaam en het is gemakkelijker klaar te maken</span></label>
+            <label class="option"><input type="radio" name="q6" value="C"> <span>C. Het is gemakkelijk te vissen in de oceaan en het is goedkoper dan vlees</span></label>
+          </div>
+          <div class="feedback" id="fb6"></div>
+        </div>
+
+        <div class="question" data-answer="open">
+          <p class="question-title">7. Zou jij minder vlees eten en vaker vis, nu je weet dat het gezonder is voor je lichaam? Waarom wel/niet? Onderbouw je antwoord met een argument.</p>
+          <textarea id="q7_text" rows="4"></textarea>
+          <div class="feedback" id="fb7">(open vraag – wordt niet automatisch nagekeken)</div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" onclick="checkAnswers()">Nakijken</button>
+          <button class="secondary" onclick="resetQuiz()">Opnieuw maken</button>
+        </div>
+
+        <div class="scorebox" id="result">Score: nog niet nagekeken</div>
+      </section>
+    </div>
+  </div>
+
+<script>
+  function checkAnswers() {
+    const questions = document.querySelectorAll('.question');
+    let score = 0;
+    let total = 0;
+
+    questions.forEach((question, index) => {
+      if(question.dataset.answer === 'open') return;
+      total++;
+      const qNumber = index + 1;
+      const answer = question.dataset.answer;
+      const selected = question.querySelector(`input[name="q${qNumber}"]:checked`);
+      const feedback = document.getElementById(`fb${qNumber}`);
+      const options = question.querySelectorAll('.option');
+
+      options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+
+      if (!selected) {
+        feedback.textContent = 'Nog geen antwoord gekozen.';
+        feedback.className = 'feedback no';
+        return;
+      }
+
+      const selectedOption = selected.closest('.option');
+      const correctOption = question.querySelector(`input[value="${answer}"]`).closest('.option');
+      correctOption.classList.add('correct');
+
+      if (selected.value === answer) {
+        score++;
+        feedback.textContent = 'Goed!';
+        feedback.className = 'feedback ok';
+      } else {
+        selectedOption.classList.add('wrong');
+        feedback.textContent = 'Niet goed. Het juiste antwoord is groen gemarkeerd.';
+        feedback.className = 'feedback no';
+      }
+    });
+
+    document.getElementById('result').textContent = `Score: ${score}/${total} goed`;
+  }
+
+  function resetQuiz() {
+    document.getElementById('q7_text').value = '';
+    document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+    document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'wrong'));
+    document.querySelectorAll('.feedback').forEach(fb => {
+      if (fb.id === 'fb7') {
+        fb.textContent = '(open vraag – wordt niet automatisch nagekeken)';
+        fb.className = 'feedback';
+      } else {
+        fb.textContent = '';
+        fb.className = 'feedback';
+      }
+    });
+    document.getElementById('result').textContent = 'Score: nog niet nagekeken';
+  }
+</script>
+</body>
+</html>
